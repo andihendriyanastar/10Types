@@ -1,0 +1,52 @@
+{
+  "name": "10types",
+  "version": "1.0.0",
+  "description": "Progressive typing learning application with interactive games",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && vercel --prod",
+    "lint": "eslint . --ext js,html",
+    "test": "echo \"No tests yet\" && exit 0",
+    "start": "serve dist",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:status": "supabase status",
+    "db:reset": "supabase db reset",
+    "db:migrate": "supabase migration up",
+    "generate-types": "supabase gen types typescript --project-id YOUR_PROJECT_ID > types/supabase.ts"
+  },
+  "keywords": [
+    "typing",
+    "education",
+    "games",
+    "learning",
+    "progressive",
+    "indonesian",
+    "english"
+  ],
+  "author": "10Types Team",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "eslint": "^8.56.0",
+    "serve": "^14.2.1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/10types.git"
+  },
+  "homepage": "https://10types.vercel.app",
+  "bugs": {
+    "url": "https://github.com/yourusername/10types/issues"
+  }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10Types - Aplikasi Pembelajaran Mengetik</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">10Types</h1>
+                <div class="header-controls">
+                    <a href="games.html" class="btn btn-primary">🎮 Games</a>
+                    <a href="profile.html" class="btn btn-secondary">👤 Profile</a>
+                    <button id="langToggle" class="btn btn-outline">EN</button>
+                    <button id="resetBtn" class="btn btn-outline">Reset Progress</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <div class="level-info">
+                    <h2 id="levelTitle">Level 1: Dasar Jemari</h2>
+                    <p id="levelDescription">Pelajari posisi dasar jari pada keyboard</p>
+                </div>
+                <div class="progress-stats">
+                    <span id="sublevelProgress">1/20</span>
+                    <span id="overallProgress">0%</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Keyboard Hint -->
+        <div class="keyboard-hint">
+            <p id="keyboardHintText">Fokus pada baris tengah: A S D F - J K L ;</p>
+        </div>
+
+        <!-- Main Learning Area -->
+        <main class="learning-area">
+            <!-- Text to Type -->
+            <div class="text-display">
+                <div id="textToType" class="text-to-type">f j f j</div>
+            </div>
+
+            <!-- Typing Input -->
+            <div class="typing-section">
+                <input type="text" id="typingInput" class="typing-input" placeholder="Mulai mengetik di sini..." autocomplete="off" spellcheck="false">
+                <div class="typing-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">WPM:</span>
+                        <span id="wpmDisplay" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Akurasi:</span>
+                        <span id="accuracyDisplay" class="stat-value">100%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Waktu:</span>
+                        <span id="timeDisplay" class="stat-value">00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="prevBtn" class="btn btn-secondary">← Sebelumnya</button>
+                <button id="nextBtn" class="btn btn-primary">Selanjutnya →</button>
+                <button id="restartBtn" class="btn btn-outline">Ulangi</button>
+            </div>
+        </main>
+
+        <!-- Navigation Grid -->
+        <div class="level-navigation">
+            <h3>Navigasi Level</h3>
+            <div class="level-grid" id="levelGrid">
+                <!-- Level buttons will be generated here -->
+            </div>
+        </div>
+
+        <!-- Statistics Panel -->
+        <div class="stats-panel">
+            <h3>Statistik Pembelajaran</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Total Waktu</h4>
+                    <p id="totalTimeStats">0 menit</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Rata-rata WPM</h4>
+                    <p id="avgWpmStats">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Rata-rata Akurasi</h4>
+                    <p id="avgAccuracyStats">0%</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Sesi Selesai</h4>
+                    <p id="sessionsStats">0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h3>Sublevel Selesai! 🎉</h3>
+            <div class="modal-stats">
+                <p>WPM: <span id="modalWpm">0</span></p>
+                <p>Akurasi: <span id="modalAccuracy">0%</span></p>
+                <p>Waktu: <span id="modalTime">00:00</span></p>
+            </div>
+            <div class="modal-buttons">
+                <button id="continueBtn" class="btn btn-primary">Lanjut ke Sublevel Berikutnya</button>
+                <button id="retryBtn" class="btn btn-secondary">Ulangi Sublevel Ini</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Production initialization -->
+    <script src="/supabase-init.js"></script>
+    
+    <!-- Main application scripts -->
+    <script src="js/learningLevels.js"></script>
+    <script src="js/learningSystem.js"></script>
+    <script src="js/typingEngine.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

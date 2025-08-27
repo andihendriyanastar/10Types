@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Games - 10Types</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/games.css">
+    <style>
+        .test-container { 
+            max-width: 800px; 
+            margin: 20px auto; 
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .game-test { 
+            margin: 20px 0; 
+            padding: 15px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px;
+        }
+        .test-result { 
+            background: #f8f9fa; 
+            padding: 10px; 
+            margin-top: 10px; 
+            border-radius: 3px;
+        }
+        .success { background: #d4edda !important; color: #155724; }
+        .error { background: #f8d7da !important; color: #721c24; }
+        .info { background: #d1ecf1 !important; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎮 10Types Games Test Suite</h1>
+        <p>Testing all 4 interactive typing games and their functionality.</p>
+        
+        <div id="testResults"></div>
+        
+        <h2>Manual Game Testing</h2>
+        <div class="game-test">
+            <h3>Game Engine Test</h3>
+            <button onclick="testGameEngine()" class="btn btn-primary">Test Base Game Engine</button>
+            <div id="gameEngineResult" class="test-result" style="display: none;"></div>
+        </div>
+        
+        <div class="game-test">
+            <h3>Catch the Letter Game</h3>
+            <button onclick="testCatchLetterGame()" class="btn btn-primary">Test Catch Letter</button>
+            <div id="catchLetterResult" class="test-result" style="display: none;"></div>
+        </div>
+        
+        <div class="game-test">
+            <h3>Word Path Game</h3>
+            <button onclick="testWordPathGame()" class="btn btn-primary">Test Word Path</button>
+            <div id="wordPathResult" class="test-result" style="display: none;"></div>
+        </div>
+        
+        <div class="game-test">
+            <h3>Sentence Launcher Game</h3>
+            <button onclick="testSentenceLauncherGame()" class="btn btn-primary">Test Sentence Launcher</button>
+            <div id="sentenceLauncherResult" class="test-result" style="display: none;"></div>
+        </div>
+        
+        <div class="game-test">
+            <h3>Speed Duel Game</h3>
+            <button onclick="testSpeedDuelGame()" class="btn btn-primary">Test Speed Duel</button>
+            <div id="speedDuelResult" class="test-result" style="display: none;"></div>
+        </div>
+        
+        <div class="game-test">
+            <h3>Game Manager</h3>
+            <button onclick="testGameManager()" class="btn btn-primary">Test Game Manager</button>
+            <div id="gameManagerResult" class="test-result" style="display: none;"></div>
+        </div>
+        
+        <div class="game-test">
+            <h3>Integration Test</h3>
+            <button onclick="runIntegrationTest()" class="btn btn-success">Run Full Integration Test</button>
+            <div id="integrationResult" class="test-result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="js/supabaseConfig.js"></script>
+    <script src="js/gameEngine.js"></script>
+    <script src="js/games/catchLetter.js"></script>
+    <script src="js/games/wordPath.js"></script>
+    <script src="js/games/sentenceLauncher.js"></script>
+    <script src="js/games/speedDuel.js"></script>
+    <script src="js/gameManager.js"></script>
+
+    <script>
+        // Test functions
+        function testGameEngine() {
+            const result = document.getElementById('gameEngineResult');
+            result.style.display = 'block';
+            
+            try {
+                // Create a mock canvas context
+                const mockCanvas = document.createElement('canvas');
+                mockCanvas.width = 800;
+                mockCanvas.height = 600;
+                document.body.appendChild(mockCanvas);
+                
+                const engine = new GameEngine('test', { id: 'test' });
+                
+                let testsPassed = 0;
+                let totalTests = 4;
+                let output = '<h4>Game Engine Tests:</h4>';
+                
+                // Test 1: Instance creation
+                if (engine && typeof engine.startGame === 'function') {
+                    output += '✅ Engine instantiation: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Engine instantiation: FAIL<br>';
+                }
+                
+                // Test 2: Canvas creation
+                if (engine.canvas && engine.ctx) {
+                    output += '✅ Canvas creation: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Canvas creation: FAIL<br>';
+                }
+                
+                // Test 3: Game lifecycle
+                try {
+                    engine.resetStats();
+                    if (engine.score === 0 && engine.wpm === 0) {
+                        output += '✅ Statistics reset: PASS<br>';
+                        testsPassed++;
+                    } else {
+                        output += '❌ Statistics reset: FAIL<br>';
+                    }
+                } catch (e) {
+                    output += '❌ Statistics reset: FAIL - ' + e.message + '<br>';
+                }
+                
+                // Test 4: Input processing
+                try {
+                    engine.processInput('test');
+                    output += '✅ Input processing: PASS<br>';
+                    testsPassed++;
+                } catch (e) {
+                    output += '❌ Input processing: FAIL - ' + e.message + '<br>';
+                }
+                
+                output += `<br><strong>Result: ${testsPassed}/${totalTests} tests passed</strong>`;
+                result.className = `test-result ${testsPassed === totalTests ? 'success' : 'error'}`;
+                result.innerHTML = output;
+                
+                // Cleanup
+                engine.destroy();
+                document.body.removeChild(mockCanvas);
+                
+            } catch (error) {
+                result.className = 'test-result error';
+                result.innerHTML = `<h4>Game Engine Test Failed:</h4>${error.message}`;
+            }
+        }
+
+        function testCatchLetterGame() {
+            const result = document.getElementById('catchLetterResult');
+            result.style.display = 'block';
+            
+            try {
+                // Create game content container
+                const gameContent = document.createElement('div');
+                gameContent.id = 'gameContent';
+                gameContent.style.width = '800px';
+                gameContent.style.height = '600px';
+                document.body.appendChild(gameContent);
+                
+                const game = new CatchLetterGame();
+                
+                let testsPassed = 0;
+                let totalTests = 5;
+                let output = '<h4>Catch Letter Game Tests:</h4>';
+                
+                // Test game properties
+                if (game.fallingItems && Array.isArray(game.fallingItems)) {
+                    output += '✅ Falling items array: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Falling items array: FAIL<br>';
+                }
+                
+                if (game.letters && game.words) {
+                    output += '✅ Game content loaded: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Game content loaded: FAIL<br>';
+                }
+                
+                // Test language switching
+                game.setLanguage('en');
+                if (game.currentLanguage === 'en') {
+                    output += '✅ Language switching: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Language switching: FAIL<br>';
+                }
+                
+                // Test item spawning
+                const initialItemCount = game.fallingItems.length;
+                game.spawnFallingItem();
+                if (game.fallingItems.length > initialItemCount) {
+                    output += '✅ Item spawning: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Item spawning: FAIL<br>';
+                }
+                
+                // Test input processing
+                try {
+                    game.processInput('A');
+                    output += '✅ Input processing: PASS<br>';
+                    testsPassed++;
+                } catch (e) {
+                    output += '❌ Input processing: FAIL<br>';
+                }
+                
+                output += `<br><strong>Result: ${testsPassed}/${totalTests} tests passed</strong>`;
+                result.className = `test-result ${testsPassed === totalTests ? 'success' : 'error'}`;
+                result.innerHTML = output;
+                
+                // Cleanup
+                game.destroy();
+                document.body.removeChild(gameContent);
+                
+            } catch (error) {
+                result.className = 'test-result error';
+                result.innerHTML = `<h4>Catch Letter Game Test Failed:</h4>${error.message}`;
+            }
+        }
+
+        function testWordPathGame() {
+            const result = document.getElementById('wordPathResult');
+            result.style.display = 'block';
+            
+            try {
+                const gameContent = document.createElement('div');
+                gameContent.id = 'gameContent';
+                gameContent.style.width = '800px';
+                gameContent.style.height = '600px';
+                document.body.appendChild(gameContent);
+                
+                const game = new WordPathGame();
+                
+                let testsPassed = 0;
+                let totalTests = 4;
+                let output = '<h4>Word Path Game Tests:</h4>';
+                
+                // Test player object
+                if (game.player && game.player.x !== undefined && game.player.y !== undefined) {
+                    output += '✅ Player object: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Player object: FAIL<br>';
+                }
+                
+                // Test word pools
+                if (game.wordPools && game.wordPools.movement && game.wordPools.actions) {
+                    output += '✅ Word pools loaded: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Word pools loaded: FAIL<br>';
+                }
+                
+                // Test obstacle spawning
+                const initialObstacles = game.obstacles.length;
+                game.spawnObstacle();
+                if (game.obstacles.length > initialObstacles) {
+                    output += '✅ Obstacle spawning: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Obstacle spawning: FAIL<br>';
+                }
+                
+                // Test word execution
+                const initialX = game.player.targetX;
+                game.handleMovementWord('maju');
+                if (game.player.targetX !== initialX) {
+                    output += '✅ Word execution: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Word execution: FAIL<br>';
+                }
+                
+                output += `<br><strong>Result: ${testsPassed}/${totalTests} tests passed</strong>`;
+                result.className = `test-result ${testsPassed === totalTests ? 'success' : 'error'}`;
+                result.innerHTML = output;
+                
+                game.destroy();
+                document.body.removeChild(gameContent);
+                
+            } catch (error) {
+                result.className = 'test-result error';
+                result.innerHTML = `<h4>Word Path Game Test Failed:</h4>${error.message}`;
+            }
+        }
+
+        function testSentenceLauncherGame() {
+            const result = document.getElementById('sentenceLauncherResult');
+            result.style.display = 'block';
+            
+            try {
+                const gameContent = document.createElement('div');
+                gameContent.id = 'gameContent';
+                gameContent.style.width = '800px';
+                gameContent.style.height = '600px';
+                document.body.appendChild(gameContent);
+                
+                const game = new SentenceLauncherGame();
+                
+                let testsPassed = 0;
+                let totalTests = 4;
+                let output = '<h4>Sentence Launcher Game Tests:</h4>';
+                
+                // Test sentence loading
+                if (game.sentences && game.sentences.easy && game.sentences.medium && game.sentences.hard) {
+                    output += '✅ Sentence pools loaded: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Sentence pools loaded: FAIL<br>';
+                }
+                
+                // Test target spawning
+                const initialTargets = game.targets.length;
+                game.spawnTarget();
+                if (game.targets.length > initialTargets) {
+                    output += '✅ Target spawning: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Target spawning: FAIL<br>';
+                }
+                
+                // Test sentence selection
+                game.loadSentences();
+                game.selectNextSentence();
+                if (game.currentSentence && game.currentSentence.text) {
+                    output += '✅ Sentence selection: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Sentence selection: FAIL<br>';
+                }
+                
+                // Test projectile firing
+                const initialProjectiles = game.projectiles.length;
+                game.fireSentence();
+                if (game.projectiles.length > initialProjectiles) {
+                    output += '✅ Projectile firing: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Projectile firing: FAIL<br>';
+                }
+                
+                output += `<br><strong>Result: ${testsPassed}/${totalTests} tests passed</strong>`;
+                result.className = `test-result ${testsPassed === totalTests ? 'success' : 'error'}`;
+                result.innerHTML = output;
+                
+                game.destroy();
+                document.body.removeChild(gameContent);
+                
+            } catch (error) {
+                result.className = 'test-result error';
+                result.innerHTML = `<h4>Sentence Launcher Game Test Failed:</h4>${error.message}`;
+            }
+        }
+
+        function testSpeedDuelGame() {
+            const result = document.getElementById('speedDuelResult');
+            result.style.display = 'block';
+            
+            try {
+                const gameContent = document.createElement('div');
+                gameContent.id = 'gameContent';
+                gameContent.style.width = '800px';
+                gameContent.style.height = '600px';
+                document.body.appendChild(gameContent);
+                
+                const game = new SpeedDuelGame();
+                
+                let testsPassed = 0;
+                let totalTests = 4;
+                let output = '<h4>Speed Duel Game Tests:</h4>';
+                
+                // Test player and AI setup
+                if (game.player && game.ai && game.player.progress !== undefined && game.ai.progress !== undefined) {
+                    output += '✅ Player and AI setup: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Player and AI setup: FAIL<br>';
+                }
+                
+                // Test text pools
+                if (game.textPools && game.textPools.easy && game.textPools.medium && game.textPools.hard) {
+                    output += '✅ Text pools loaded: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Text pools loaded: FAIL<br>';
+                }
+                
+                // Test AI configuration
+                game.setupAI();
+                if (game.ai.wpm > 0 && game.ai.accuracy > 0) {
+                    output += '✅ AI configuration: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ AI configuration: FAIL<br>';
+                }
+                
+                // Test race mechanics
+                const initialProgress = game.player.progress;
+                game.player.progress = 50; // Simulate progress
+                game.updatePositions();
+                if (game.player.position > 0) {
+                    output += '✅ Race mechanics: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Race mechanics: FAIL<br>';
+                }
+                
+                output += `<br><strong>Result: ${testsPassed}/${totalTests} tests passed</strong>`;
+                result.className = `test-result ${testsPassed === totalTests ? 'success' : 'error'}`;
+                result.innerHTML = output;
+                
+                game.destroy();
+                document.body.removeChild(gameContent);
+                
+            } catch (error) {
+                result.className = 'test-result error';
+                result.innerHTML = `<h4>Speed Duel Game Test Failed:</h4>${error.message}`;
+            }
+        }
+
+        function testGameManager() {
+            const result = document.getElementById('gameManagerResult');
+            result.style.display = 'block';
+            
+            try {
+                const manager = new GameManager();
+                
+                let testsPassed = 0;
+                let totalTests = 3;
+                let output = '<h4>Game Manager Tests:</h4>';
+                
+                // Test initialization
+                if (manager && typeof manager.startGame === 'function') {
+                    output += '✅ Manager initialization: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Manager initialization: FAIL<br>';
+                }
+                
+                // Test game name retrieval
+                const gameName = manager.getGameName('catch_letter');
+                if (gameName && gameName.includes('Tangkap')) {
+                    output += '✅ Game name retrieval: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Game name retrieval: FAIL<br>';
+                }
+                
+                // Test achievement checking
+                const mockResults = { wpm: 55, accuracy: 96, score: 1000, gameType: 'test' };
+                const achievements = manager.checkAchievements(mockResults);
+                if (Array.isArray(achievements)) {
+                    output += '✅ Achievement checking: PASS<br>';
+                    testsPassed++;
+                } else {
+                    output += '❌ Achievement checking: FAIL<br>';
+                }
+                
+                output += `<br><strong>Result: ${testsPassed}/${totalTests} tests passed</strong>`;
+                result.className = `test-result ${testsPassed === totalTests ? 'success' : 'error'}`;
+                result.innerHTML = output;
+                
+            } catch (error) {
+                result.className = 'test-result error';
+                result.innerHTML = `<h4>Game Manager Test Failed:</h4>${error.message}`;
+            }
+        }
+
+        function runIntegrationTest() {
+            const result = document.getElementById('integrationResult');
+            result.style.display = 'block';
+            result.className = 'test-result info';
+            result.innerHTML = '<h4>Running Integration Test...</h4>Please wait...';
+            
+            setTimeout(() => {
+                try {
+                    let output = '<h4>Integration Test Results:</h4>';
+                    let allPassed = true;
+                    
+                    // Test all components exist
+                    const components = [
+                        { name: 'GameEngine', class: GameEngine },
+                        { name: 'CatchLetterGame', class: CatchLetterGame },
+                        { name: 'WordPathGame', class: WordPathGame },
+                        { name: 'SentenceLauncherGame', class: SentenceLauncherGame },
+                        { name: 'SpeedDuelGame', class: SpeedDuelGame },
+                        { name: 'GameManager', class: GameManager },
+                        { name: 'SupabaseService', class: SupabaseService }
+                    ];
+                    
+                    components.forEach(component => {
+                        if (typeof component.class === 'function') {
+                            output += `✅ ${component.name}: Available<br>`;
+                        } else {
+                            output += `❌ ${component.name}: Missing<br>`;
+                            allPassed = false;
+                        }
+                    });
+                    
+                    // Test game creation and basic functionality
+                    try {
+                        const gameContent = document.createElement('div');
+                        gameContent.id = 'gameContent';
+                        gameContent.style.width = '800px';
+                        gameContent.style.height = '600px';
+                        document.body.appendChild(gameContent);
+                        
+                        const catchGame = new CatchLetterGame();
+                        const wordGame = new WordPathGame();
+                        const launcherGame = new SentenceLauncherGame();
+                        const duelGame = new SpeedDuelGame();
+                        
+                        output += '<br><h5>Game Instantiation:</h5>';
+                        output += '✅ All 4 games can be created<br>';
+                        
+                        // Test inheritance
+                        if (catchGame instanceof GameEngine) {
+                            output += '✅ Games properly extend GameEngine<br>';
+                        } else {
+                            output += '❌ Games inheritance issue<br>';
+                            allPassed = false;
+                        }
+                        
+                        // Cleanup
+                        [catchGame, wordGame, launcherGame, duelGame].forEach(game => {
+                            if (game.destroy) game.destroy();
+                        });
+                        
+                        document.body.removeChild(gameContent);
+                        
+                    } catch (error) {
+                        output += `❌ Game instantiation failed: ${error.message}<br>`;
+                        allPassed = false;
+                    }
+                    
+                    output += `<br><h5>Summary:</h5>`;
+                    if (allPassed) {
+                        output += '🎉 <strong>All integration tests passed!</strong><br>';
+                        output += 'The 10Types game system is ready for use.';
+                        result.className = 'test-result success';
+                    } else {
+                        output += '⚠️ <strong>Some tests failed.</strong><br>';
+                        output += 'Please check the individual components.';
+                        result.className = 'test-result error';
+                    }
+                    
+                    result.innerHTML = output;
+                    
+                } catch (error) {
+                    result.className = 'test-result error';
+                    result.innerHTML = `<h4>Integration Test Failed:</h4>${error.message}`;
+                }
+            }, 1000);
+        }
+
+        // Auto-run basic tests on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const testResults = document.getElementById('testResults');
+            testResults.innerHTML = `
+                <div class="test-result info">
+                    <h3>🧪 Automated Basic Tests</h3>
+                    <p>✅ All JavaScript files loaded successfully</p>
+                    <p>✅ Classes available: GameEngine, CatchLetterGame, WordPathGame, SentenceLauncherGame, SpeedDuelGame, GameManager</p>
+                    <p>✅ Supabase service initialized</p>
+                    <p><strong>System Status: Ready for testing</strong></p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

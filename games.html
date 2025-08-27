@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - 10Types</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🎮 10Types Games</h1>
+                <div class="header-controls">
+                    <a href="index.html" class="btn btn-secondary">📚 Mode Belajar</a>
+                    <a href="profile.html" class="btn btn-outline">👤 Profile</a>
+                    <button id="langToggle" class="btn btn-outline">EN</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Selection -->
+        <div class="games-selection">
+            <div class="section-header">
+                <h2 id="gamesTitle">Pilih Mode Game</h2>
+                <p id="gamesSubtitle">Latih kemampuan mengetik Anda dengan cara yang menyenangkan!</p>
+            </div>
+
+            <div class="games-grid">
+                <!-- Catch the Letter Game -->
+                <div class="game-card" data-game="catch_letter">
+                    <div class="game-icon">🎯</div>
+                    <div class="game-info">
+                        <h3 id="catchLetterTitle">Tangkap Huruf!</h3>
+                        <p id="catchLetterDesc">Ketik huruf atau kata yang jatuh dari atas untuk menang.</p>
+                        <div class="game-features">
+                            <span class="feature-tag">⚡ Kecepatan</span>
+                            <span class="feature-tag">🎯 Akurasi</span>
+                            <span class="feature-tag">⏱️ Waktu Terbatas</span>
+                        </div>
+                    </div>
+                    <div class="game-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Best Score:</span>
+                            <span class="stat-value" id="catchLetterBest">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Games Played:</span>
+                            <span class="stat-value" id="catchLetterPlayed">0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary game-btn" onclick="startGame('catch_letter')">
+                        <span id="playText1">Mainkan</span> 🚀
+                    </button>
+                </div>
+
+                <!-- Word Path Game -->
+                <div class="game-card" data-game="word_path">
+                    <div class="game-icon">🛤️</div>
+                    <div class="game-info">
+                        <h3 id="wordPathTitle">Jalan Kata</h3>
+                        <p id="wordPathDesc">Ketik kata yang muncul untuk memandu karakter melewati rintangan.</p>
+                        <div class="game-features">
+                            <span class="feature-tag">🏃 Navigasi</span>
+                            <span class="feature-tag">📝 Kata</span>
+                            <span class="feature-tag">🎮 Petualangan</span>
+                        </div>
+                    </div>
+                    <div class="game-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Best Score:</span>
+                            <span class="stat-value" id="wordPathBest">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Games Played:</span>
+                            <span class="stat-value" id="wordPathPlayed">0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary game-btn" onclick="startGame('word_path')">
+                        <span id="playText2">Mainkan</span> 🚀
+                    </button>
+                </div>
+
+                <!-- Sentence Launcher Game -->
+                <div class="game-card" data-game="sentence_launcher">
+                    <div class="game-icon">🚀</div>
+                    <div class="game-info">
+                        <h3 id="sentenceLauncherTitle">Peluncur Kalimat</h3>
+                        <p id="sentenceLauncherDesc">Ketik kalimat dengan cepat untuk meluncurkan proyektil ke target.</p>
+                        <div class="game-features">
+                            <span class="feature-tag">💥 Action</span>
+                            <span class="feature-tag">📖 Kalimat</span>
+                            <span class="feature-tag">🎯 Target</span>
+                        </div>
+                    </div>
+                    <div class="game-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Best Score:</span>
+                            <span class="stat-value" id="sentenceLauncherBest">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Games Played:</span>
+                            <span class="stat-value" id="sentenceLauncherPlayed">0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary game-btn" onclick="startGame('sentence_launcher')">
+                        <span id="playText3">Mainkan</span> 🚀
+                    </button>
+                </div>
+
+                <!-- Speed Duel Game -->
+                <div class="game-card" data-game="speed_duel">
+                    <div class="game-icon">⚔️</div>
+                    <div class="game-info">
+                        <h3 id="speedDuelTitle">Duel Cepat!</h3>
+                        <p id="speedDuelDesc">Beradu kecepatan mengetik melawan AI untuk melihat siapa yang tercepat.</p>
+                        <div class="game-features">
+                            <span class="feature-tag">⚔️ Duel</span>
+                            <span class="feature-tag">🤖 vs AI</span>
+                            <span class="feature-tag">🏆 Kompetisi</span>
+                        </div>
+                    </div>
+                    <div class="game-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Best Score:</span>
+                            <span class="stat-value" id="speedDuelBest">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Games Played:</span>
+                            <span class="stat-value" id="speedDuelPlayed">0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary game-btn" onclick="startGame('speed_duel')">
+                        <span id="playText4">Mainkan</span> 🚀
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Section -->
+        <div class="leaderboard-section">
+            <h3 id="leaderboardTitle">Papan Skor Terbaik</h3>
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-tab="catch_letter" id="leaderTab1">Tangkap Huruf!</button>
+                <button class="tab-btn" data-tab="word_path" id="leaderTab2">Jalan Kata</button>
+                <button class="tab-btn" data-tab="sentence_launcher" id="leaderTab3">Peluncur Kalimat</button>
+                <button class="tab-btn" data-tab="speed_duel" id="leaderTab4">Duel Cepat!</button>
+            </div>
+            <div class="leaderboard-content" id="leaderboardContent">
+                <div class="leaderboard-item">
+                    <div class="rank">1st</div>
+                    <div class="player-info">
+                        <div class="player-name">You</div>
+                        <div class="player-stats">0 WPM • 0% Accuracy</div>
+                    </div>
+                    <div class="score">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Section -->
+        <div class="achievements-section">
+            <h3 id="achievementsTitle">Pencapaian Game</h3>
+            <div class="achievements-grid" id="achievementsGrid">
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">🏆</div>
+                    <div class="achievement-info">
+                        <h4 id="achievement1Title">Pemula</h4>
+                        <p id="achievement1Desc">Selesaikan game pertama Anda</p>
+                        <div class="achievement-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span>0/1</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">⚡</div>
+                    <div class="achievement-info">
+                        <h4 id="achievement2Title">Lightning Fingers</h4>
+                        <p id="achievement2Desc">Capai 50+ WPM dalam game</p>
+                        <div class="achievement-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span>0 WPM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">🎯</div>
+                    <div class="achievement-info">
+                        <h4 id="achievement3Title">Perfect Shot</h4>
+                        <p id="achievement3Desc">Raih akurasi 95%+ dalam game</p>
+                        <div class="achievement-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span>0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">🔥</div>
+                    <div class="achievement-info">
+                        <h4 id="achievement4Title">Game Master</h4>
+                        <p id="achievement4Desc">Mainkan semua jenis game</p>
+                        <div class="achievement-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span>0/4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Area (Hidden by default) -->
+    <div id="gameArea" class="game-area" style="display: none;">
+        <div class="game-header">
+            <button id="backToMenu" class="btn btn-secondary">← Kembali ke Menu</button>
+            <div class="game-title" id="currentGameTitle">Game Title</div>
+            <div class="game-score">
+                <span id="gameScoreLabel">Skor:</span>
+                <span id="gameScore">0</span>
+            </div>
+        </div>
+        
+        <div class="game-content" id="gameContent">
+            <!-- Game-specific content will be loaded here -->
+        </div>
+
+        <div class="game-ui">
+            <div class="game-stats">
+                <div class="stat-display">
+                    <span class="stat-label">WPM:</span>
+                    <span id="gameWpm" class="stat-value">0</span>
+                </div>
+                <div class="stat-display">
+                    <span class="stat-label" id="accuracyLabel">Akurasi:</span>
+                    <span id="gameAccuracy" class="stat-value">100%</span>
+                </div>
+                <div class="stat-display">
+                    <span class="stat-label" id="timeLabel">Waktu:</span>
+                    <span id="gameTime" class="stat-value">00:00</span>
+                </div>
+            </div>
+            
+            <div class="typing-area">
+                <input type="text" id="gameInput" class="game-input" placeholder="Ketik di sini..." autocomplete="off" spellcheck="false">
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="modal" style="display: none;">
+        <div class="modal-content game-over-content">
+            <h3 id="gameOverTitle">Game Selesai! 🎉</h3>
+            <div class="final-stats">
+                <div class="stat-row">
+                    <span id="finalScoreLabel">Skor Akhir:</span>
+                    <span id="finalScore" class="highlight-score">0</span>
+                </div>
+                <div class="stat-row">
+                    <span>WPM:</span>
+                    <span id="finalWpm">0</span>
+                </div>
+                <div class="stat-row">
+                    <span id="finalAccuracyLabel">Akurasi:</span>
+                    <span id="finalAccuracy">0%</span>
+                </div>
+                <div class="stat-row">
+                    <span id="finalTimeLabel">Waktu:</span>
+                    <span id="finalTime">00:00</span>
+                </div>
+            </div>
+            
+            <div class="achievement-notification" id="achievementNotification" style="display: none;">
+                <div class="achievement-badge">
+                    <div class="badge-icon">🏆</div>
+                    <div class="badge-text">
+                        <h4 id="newAchievementTitle">Pencapaian Baru!</h4>
+                        <p id="newAchievementDesc">Achievement Description</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button id="playAgainBtn" class="btn btn-primary">🔄 Main Lagi</button>
+                <button id="backToMenuBtn" class="btn btn-secondary">🏠 Kembali ke Menu</button>
+                <button id="shareScoreBtn" class="btn btn-outline">📤 Bagikan Skor</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Production initialization -->
+    <script src="/supabase-init.js"></script>
+    
+    <!-- Game system scripts -->
+    <script src="js/supabaseConfig.js"></script>
+    <script src="js/gameEngine.js"></script>
+    <script src="js/games/catchLetter.js"></script>
+    <script src="js/games/wordPath.js"></script>
+    <script src="js/games/sentenceLauncher.js"></script>
+    <script src="js/games/speedDuel.js"></script>
+    <script src="js/gameManager.js"></script>
+    <script>
+        // Initialize games
+        document.addEventListener('DOMContentLoaded', () => {
+            window.gameManager = new GameManager();
+        });
+
+        function startGame(gameType) {
+            window.gameManager.startGame(gameType);
+        }
+    </script>
+</body>
+</html>

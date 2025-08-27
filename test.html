@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test 10Types Learning System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin-bottom: 20px; padding: 10px; border: 1px solid #ccc; }
+        .success { background: #e8f5e8; }
+        .error { background: #ffe8e8; }
+    </style>
+</head>
+<body>
+    <h1>10Types Learning System Test</h1>
+    
+    <div id="testResults"></div>
+    
+    <script src="js/learningLevels.js"></script>
+    <script src="js/learningSystem.js"></script>
+    <script>
+        function runTests() {
+            const results = document.getElementById('testResults');
+            let testsPassed = 0;
+            let totalTests = 0;
+
+            function test(name, testFunc) {
+                totalTests++;
+                const testDiv = document.createElement('div');
+                testDiv.className = 'test-section';
+                
+                try {
+                    const result = testFunc();
+                    if (result) {
+                        testsPassed++;
+                        testDiv.className += ' success';
+                        testDiv.innerHTML = `<h3>✅ ${name}</h3><p>PASSED</p>`;
+                    } else {
+                        testDiv.className += ' error';
+                        testDiv.innerHTML = `<h3>❌ ${name}</h3><p>FAILED</p>`;
+                    }
+                } catch (error) {
+                    testDiv.className += ' error';
+                    testDiv.innerHTML = `<h3>❌ ${name}</h3><p>ERROR: ${error.message}</p>`;
+                }
+                
+                results.appendChild(testDiv);
+            }
+
+            // Test 1: Learning Levels Data Structure
+            test('Learning Levels Data Structure', () => {
+                return LEARNING_LEVELS && LEARNING_LEVELS.length === 5;
+            });
+
+            // Test 2: Each Level Has 20 Sublevels
+            test('Each Level Has 20 Sublevels', () => {
+                return LEARNING_LEVELS.every(level => 
+                    level.sublevel && level.sublevel.length === 20
+                );
+            });
+
+            // Test 3: Multi-language Support
+            test('Multi-language Support', () => {
+                return LEARNING_LEVELS.every(level => 
+                    level.nama_level.id && level.nama_level.en &&
+                    level.sublevel.every(sub => 
+                        sub.teks_latihan.id && sub.teks_latihan.en
+                    )
+                );
+            });
+
+            // Test 4: Learning System Initialization
+            test('Learning System Initialization', () => {
+                const system = new LearningSystem();
+                return system && system.currentLevel === 1 && system.currentSublevel === 1;
+            });
+
+            // Test 5: Get Current Text
+            test('Get Current Text', () => {
+                const system = new LearningSystem();
+                const text = system.getCurrentText();
+                return text === 'f j f j';
+            });
+
+            // Test 6: Language Switching
+            test('Language Switching', () => {
+                const system = new LearningSystem();
+                system.switchLanguage('en');
+                const text = system.getCurrentText();
+                return text === 'f j f j' && system.currentLanguage === 'en';
+            });
+
+            // Test 7: Progress Advancement
+            test('Progress Advancement', () => {
+                const system = new LearningSystem();
+                const initial = system.currentSublevel;
+                system.advanceProgress();
+                return system.currentSublevel === initial + 1;
+            });
+
+            // Test 8: Level Navigation
+            test('Level Navigation', () => {
+                const system = new LearningSystem();
+                system.jumpTo(3, 15);
+                return system.currentLevel === 3 && system.currentSublevel === 15;
+            });
+
+            // Test 9: Progress Statistics
+            test('Progress Statistics', () => {
+                const system = new LearningSystem();
+                const stats = system.getProgressStats();
+                return stats && stats.totalSublevels === 100;
+            });
+
+            // Test 10: Sublevel Completion
+            test('Sublevel Completion', () => {
+                const system = new LearningSystem();
+                system.completeSublevel(25, 95, 30, 2);
+                return system.isSublevelCompleted(1, 1);
+            });
+
+            // Summary
+            const summaryDiv = document.createElement('div');
+            summaryDiv.className = 'test-section ' + (testsPassed === totalTests ? 'success' : 'error');
+            summaryDiv.innerHTML = `<h2>Test Summary</h2><p>${testsPassed}/${totalTests} tests passed</p>`;
+            results.appendChild(summaryDiv);
+        }
+
+        // Run tests when page loads
+        document.addEventListener('DOMContentLoaded', runTests);
+    </script>
+</body>
+</html>
